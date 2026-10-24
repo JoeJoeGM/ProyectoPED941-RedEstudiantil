@@ -1,3 +1,4 @@
+
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -112,6 +113,29 @@ class ListaDoblementeEnlazada:
 
         return None
 
+    def eliminar_publicacion(self, id_publicacion):
+        actual = self.buscar_publicacion(id_publicacion)
+
+        if actual is None:
+            print("La publicación no existe.")
+            return False
+
+        
+        if actual.anterior is None:
+            self.primero = actual.siguiente
+        else:
+            actual.anterior.siguiente = actual.siguiente
+
+        if actual.siguiente is None:
+            self.ultimo = actual.anterior
+        else:
+            actual.siguiente.anterior = actual.anterior
+
+        self.tamano -= 1
+
+        print("Publicación eliminada correctamente.")
+        return True
+
     def mostrar_publicacion(self, publicacion):
         print(f"\nID: {publicacion.id}")
         print(f"Carnet: {publicacion.carnet}")
@@ -155,6 +179,7 @@ def menu():
         print("4. Recorrer hacia atrás")
         print("5. Consultar publicaciones recientes")
         print("6. Navegar entre publicaciones")
+        print("7. Eliminar publicación")
         print("0. Salir")
 
         opcion = input("Selecciona una opción: ").strip()
@@ -196,13 +221,16 @@ def menu():
                         lista.mostrar_publicacion(publicacion)
 
             elif opcion == "6":
-                try:
-                    id_publicacion = int(
-                        input("ID de la publicación: ")
-                    )
-                    lista.navegar(id_publicacion)
-                except ValueError:
-                    print("Debes ingresar un ID numérico válido.")
+                id_publicacion = int(
+                    input("ID de la publicación: ")
+                )
+                lista.navegar(id_publicacion)
+
+            elif opcion == "7":
+                id_publicacion = int(
+                    input("ID de la publicación que deseas eliminar: ")
+                )
+                lista.eliminar_publicacion(id_publicacion)
 
             elif opcion == "0":
                 print("Programa finalizado.")
@@ -211,8 +239,8 @@ def menu():
             else:
                 print("Opción no válida.")
 
-        except ValueError as error:
-            print(f"Error: {error}")
+        except ValueError:
+            print("Debes ingresar un ID numérico válido o datos correctos.")
 
 
 if __name__ == "__main__":
