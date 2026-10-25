@@ -8,7 +8,10 @@ def mostrar_menu():
     print("3. Listar estudiantes")
     print("4. Editar estudiante")
     print("5. Consultar cantidad de estudiantes")
-    print("6. Salir")
+    print("6. Registrar amistad")
+    print("7. Consultar amigos")
+    print("8. Obtener sugerencias de amistad")
+    print("9. Salir")
     print("=====================================")
 
 
@@ -97,6 +100,67 @@ def mostrar_cantidad(red: RedSocial):
 
     print(f"\nEstudiantes registrados: {cantidad}")
 
+def registrar_amistad(red: RedSocial):
+    print("\n--- REGISTRAR AMISTAD ---")
+
+    carnet1 = input("Carnet del primer estudiante: ").strip()
+    carnet2 = input("Carnet del segundo estudiante: ").strip()
+
+    if red.registrar_amistad(carnet1, carnet2):
+        print("Amistad registrada correctamente.")
+    else:
+        print(
+            "No se pudo registrar la amistad. "
+            "Verifica que ambos estudiantes existan, "
+            "que los carnets sean diferentes "
+            "y que no sean ya amigos."
+        )
+
+def consultar_amigos(red: RedSocial):
+    print("\n--- CONSULTAR AMIGOS ---")
+
+    carnet = input("Carnet del estudiante: ").strip()
+
+    if red.buscar_estudiante(carnet) is None:
+        print("No se encontró ningún estudiante con ese carnet.")
+        return
+
+    amigos = red.obtener_amigos(carnet)
+
+    if not amigos:
+        print("Este estudiante todavía no tiene amigos registrados.")
+        return
+
+    print("\nLista de amigos:")
+
+    for amigo in amigos:
+        print(amigo)
+
+def mostrar_sugerencias(red: RedSocial):
+    print("\n--- SUGERENCIAS DE AMISTAD ---")
+
+    carnet = input("Carnet del estudiante: ").strip()
+
+    if red.buscar_estudiante(carnet) is None:
+        print("No se encontró ningún estudiante con ese carnet.")
+        return
+
+    sugerencias = red.obtener_sugerencias(carnet)
+
+    if not sugerencias:
+        print("No hay sugerencias de amistad disponibles.")
+        return
+
+    print("\nEstudiantes sugeridos:")
+
+    for estudiante in sugerencias:
+        print(
+            f"Carnet: {estudiante['carnet']} | "
+            f"Nombre: {estudiante['nombre']} | "
+            f"Carrera: {estudiante['carrera']} | "
+            f"Grados de separación: "
+            f"{estudiante['grados_separacion']}"
+        )
 
 def main():
     red = RedSocial()
@@ -121,13 +185,21 @@ def main():
         elif opcion == "5":
             mostrar_cantidad(red)
 
-        elif opcion == "6":
-            print("Gracias por utilizar Red Estudiantil.")
+        elif opcion == "6": 
+            registrar_amistad(red) 
+
+        elif opcion == "7": 
+            consultar_amigos(red) 
+
+        elif opcion == "8": 
+            mostrar_sugerencias(red) 
+
+        elif opcion == "9": 
+            print("Gracias por utilizar Red Estudiantil.") 
             break
 
-        else:
+        else: 
             print("Opción no válida. Intenta nuevamente.")
-
-
+            
 if __name__ == "__main__":
     main()

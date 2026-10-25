@@ -1,10 +1,12 @@
 from src.modelos.estudiante import Estudiante
 from src.estructuras.tabla_hash import TablaHashEstudiantes
+from src.estructuras.grafo import Grafo
 
 
 class RedSocial:
     def __init__(self):
         self.estudiantes = TablaHashEstudiantes()
+        self.grafo= Grafo()
 
     def registrar_estudiante(
         self,
@@ -20,7 +22,6 @@ class RedSocial:
             return False
 
         estudiante = Estudiante(carnet, nombre, carrera)
-
         return self.estudiantes.registrar(estudiante)
 
     def buscar_estudiante(self, carnet: str):
@@ -43,14 +44,47 @@ class RedSocial:
         if not carnet or not nombre or not carrera:
             return False
 
-        return self.estudiantes.editar(
-            carnet,
-            nombre,
-            carrera
-        )
+        return self.estudiantes.editar(carnet, nombre, carrera)
 
     def existe_estudiante(self, carnet: str) -> bool:
         return self.estudiantes.existe(carnet.strip())
 
     def cantidad_estudiantes(self) -> int:
         return self.estudiantes.cantidad()
+        
+    def registrar_amistad(self, carnet1: str, carnet2: str) -> bool:
+        carnet1 = carnet1.strip()
+        carnet2 = carnet2.strip()
+
+        if not carnet1 or not carnet2:
+            return False
+
+        if not self.estudiantes.existe(carnet1):
+            return False
+
+        if not self.estudiantes.existe(carnet2):
+            return False
+
+        return self.grafo.agregar_arista(carnet1, carnet2)
+
+    def obtener_amigos(self, carnet: str) -> list:
+        carnet = carnet.strip()
+
+        if not self.estudiantes.existe(carnet):
+            return []
+
+        amigos = []
+
+        for carnet_amigo in self.grafo.obtener_vecinos(carnet):
+            estudiante = self.estudiantes.buscar(carnet_amigo)
+
+            if estudiante is not None:
+                amigos.append(estudiante)
+
+        return amigos
+
+    def obtener_sugerencias(self, carnet: str) -> list:
+        from src.servicios.motor_sugerencias import MotorSugerencias
+
+        motor = MotorSugerencias(self.grafo, self)
+        return motor.obtener_sugerencias(carnet)
