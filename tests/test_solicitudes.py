@@ -78,7 +78,7 @@ def probar_enviar_solicitud():
 
     # El emisor no tiene nada pendiente y todavía no son amigos.
     assert red.consultar_solicitudes_pendientes("GM251189") == []
-    assert red.son_amigos("GM251189", "A1251265") is False
+    assert red.grafo.amigos("GM251189", "A1251265") is False
 
     # El receptor recibe una notificación.
     assert red.cantidad_notificaciones("A1251265") == 1
@@ -167,8 +167,8 @@ def probar_aceptar_solicitud():
     assert resultado is Resultado.OK
 
     # Integración con el grafo: amistad bidireccional.
-    assert red.son_amigos("GM251189", "A1251265") is True
-    assert red.son_amigos("A1251265", "GM251189") is True
+    assert red.grafo.amigos("GM251189", "A1251265") is True
+    assert red.grafo.amigos("A1251265", "GM251189") is True
     assert red.grafo.obtener_vecinos("GM251189") == ["A1251265"]
     assert red.grafo.obtener_vecinos("A1251265") == ["GM251189"]
 
@@ -195,7 +195,7 @@ def probar_rechazar_solicitud():
     assert resultado is Resultado.OK
 
     # No se crea amistad en el grafo.
-    assert red.son_amigos("GM251189", "A1251265") is False
+    assert red.grafo.amigos("GM251189", "A1251265") is False
     assert red.grafo.obtener_vecinos("GM251189") == []
     assert red.grafo.obtener_vecinos("A1251265") == []
 
@@ -294,10 +294,10 @@ def probar_orden_fifo_solicitudes():
 
     # Sin indicar emisor se atiende la más antigua.
     assert red.aceptar_solicitud("LG2562") is Resultado.OK
-    assert red.son_amigos("LG2562", "GM251189") is True
+    assert red.grafo.amigos("LG2562", "GM251189") is True
 
     assert red.rechazar_solicitud("LG2562") is Resultado.OK
-    assert red.son_amigos("LG2562", "A1251265") is False
+    assert red.grafo.amigos("LG2562", "A1251265") is False
 
     pendientes = red.consultar_solicitudes_pendientes("LG2562")
 
@@ -440,11 +440,63 @@ def probar_integracion_con_bfs():
         "LG2562": 2
     }
 
-    amigos_ana = [e.carnet for e in red.listar_amigos("A1251265")]
+    amigos_ana = [e.carnet for e in red.obtener_amigos("A1251265")]
 
     assert sorted(amigos_ana) == ["DP250157", "GM251189", "LG2562"]
 
     print("PRUEBA 20: Amistades por solicitudes alimentan el BFS")
+
+
+def probar_amistad_directa_bloquea_solicitud():
+    red = crear_red()
+
+    # registrar_amistad es la opción directa del menú (sin solicitud).
+    assert red.registrar_amistad("GM251189", "A1251265") is True
+
+    assert (
+        red.enviar_solicitud("GM251189", "A1251265")
+        is Resultado.YA_SON_AMIGOS
+    )
+    assert (
+        red.enviar_solicitud("A1251265", "GM251189")
+        is Resultado.YA_SON_AMIGOS
+    )
+    assert red.consultar_solicitudes_pendientes("A1251265") == []
+
+    print("PRUEBA 21: Amistad registrada directo bloquea nuevas solicitudes")
+
+
+def probar_sugerencias_con_amistades_por_solicitudes():
+    red = crear_red()
+
+    # Joel - Ana, Ana - David, Ana - Laura (todas por solicitudes aceptadas).
+    for otro in ["GM251189", "DP250157", "LG2562"]:
+        assert red.enviar_solicitud(otro, "A1251265") is Resultado.OK
+        assert red.aceptar_solicitud("A1251265", otro) is Resultado.OK
+
+    # Un estudiante nuevo sin amigos no aparece en las sugerencias.
+    red.registrar_estudiante("SOLO01", "Solo", "Sistemas")
+
+    sugerencias = red.obtener_sugerencias("GM251189")
+
+    assert [s["carnet"] for s in sugerencias] == ["DP250157", "LG2562"]
+    assert all(s["grados_separacion"] == 2 for s in sugerencias)
+
+    # Ana es amiga directa de todos: no tiene a quién sugerirle.
+    assert red.obtener_sugerencias("A1251265") == []
+
+    # Una solicitud rechazada no crea amistad ni cambia las sugerencias.
+    red.enviar_solicitud("GM251189", "LG2562")
+    red.rechazar_solicitud("LG2562", "GM251189")
+
+    sugerencias = red.obtener_sugerencias("GM251189")
+
+    assert [s["carnet"] for s in sugerencias] == ["DP250157", "LG2562"]
+
+    # Un estudiante sin amigos no recibe sugerencias.
+    assert red.obtener_sugerencias("SOLO01") == []
+
+    print("PRUEBA 22: Sugerencias a partir de amistades por solicitudes")
 
 
 def main():
@@ -468,6 +520,8 @@ def main():
     probar_notificaciones_independientes_por_estudiante()
     probar_registro_crea_nodo_en_el_grafo()
     probar_integracion_con_bfs()
+    probar_amistad_directa_bloquea_solicitud()
+    probar_sugerencias_con_amistades_por_solicitudes()
 
     print("\nTodas las pruebas finalizaron correctamente.")
 

@@ -1,12 +1,14 @@
 from src.modelos.estudiante import Estudiante
 from src.estructuras.tabla_hash import TablaHashEstudiantes
 from src.estructuras.grafo import Grafo
+from src.servicios.gestor_solicitudes import GestorSolicitudes, Resultado
 
 
 class RedSocial:
     def __init__(self):
         self.estudiantes = TablaHashEstudiantes()
         self.grafo= Grafo()
+        self.solicitudes = GestorSolicitudes(self.estudiantes, self.grafo)
 
     def registrar_estudiante(
         self,
@@ -22,7 +24,12 @@ class RedSocial:
             return False
 
         estudiante = Estudiante(carnet, nombre, carrera)
-        return self.estudiantes.registrar(estudiante)
+        registrado = self.estudiantes.registrar(estudiante)
+
+        if registrado:
+            self.grafo.agregar_nodo(carnet)
+
+        return registrado
 
     def buscar_estudiante(self, carnet: str):
         carnet = carnet.strip()
@@ -88,3 +95,24 @@ class RedSocial:
 
         motor = MotorSugerencias(self.grafo, self)
         return motor.obtener_sugerencias(carnet)
+
+    # ------------------------------------------------------------------
+    # Solicitudes de amistad y notificaciones
+    # ------------------------------------------------------------------
+    def enviar_solicitud(self, emisor: str, receptor: str) -> Resultado:
+        return self.solicitudes.enviar_solicitud(emisor, receptor)
+
+    def consultar_solicitudes_pendientes(self, receptor: str) -> list:
+        return self.solicitudes.consultar_pendientes(receptor)
+
+    def aceptar_solicitud(self, receptor: str, emisor=None) -> Resultado:
+        return self.solicitudes.aceptar_solicitud(receptor, emisor)
+
+    def rechazar_solicitud(self, receptor: str, emisor=None) -> Resultado:
+        return self.solicitudes.rechazar_solicitud(receptor, emisor)
+
+    def cantidad_notificaciones(self, carnet: str) -> int:
+        return self.solicitudes.cantidad_notificaciones(carnet)
+
+    def procesar_notificaciones(self, carnet: str) -> list:
+        return self.solicitudes.procesar_notificaciones(carnet)

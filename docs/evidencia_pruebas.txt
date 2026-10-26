@@ -1,5 +1,5 @@
 EVIDENCIA DE PRUEBAS - Solicitudes, notificaciones y colas
-Python 3.12.3
+Python 3.12.3 | probado con grafo.py, tabla_hash.py y motor_sugerencias.py de la rama integracion-tabla-hash
 
 $ python -m tests.test_solicitudes
 PRUEBA 1: La cola respeta el orden FIFO
@@ -22,6 +22,8 @@ PRUEBA 17: Procesar notificaciones con cola vacía correcto
 PRUEBA 18: Notificaciones independientes por estudiante
 PRUEBA 19: Registro crea el nodo en el grafo
 PRUEBA 20: Amistades por solicitudes alimentan el BFS
+PRUEBA 21: Amistad registrada directo bloquea nuevas solicitudes
+PRUEBA 22: Sugerencias a partir de amistades por solicitudes
 
 Todas las pruebas finalizaron correctamente.
 

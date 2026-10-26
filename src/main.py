@@ -1,4 +1,5 @@
 from src.red_social import RedSocial
+from src.servicios.gestor_solicitudes import Resultado
 
 
 def mostrar_menu():
@@ -11,7 +12,12 @@ def mostrar_menu():
     print("6. Registrar amistad")
     print("7. Consultar amigos")
     print("8. Obtener sugerencias de amistad")
-    print("9. Salir")
+    print("9. Enviar solicitud de amistad")
+    print("10. Ver solicitudes pendientes")
+    print("11. Aceptar solicitud de amistad")
+    print("12. Rechazar solicitud de amistad")
+    print("13. Procesar notificaciones")
+    print("0. Salir")
     print("=====================================")
 
 
@@ -162,6 +168,96 @@ def mostrar_sugerencias(red: RedSocial):
             f"{estudiante['grados_separacion']}"
         )
 
+def enviar_solicitud(red: RedSocial):
+    print("\n--- ENVIAR SOLICITUD DE AMISTAD ---")
+
+    emisor = input("Tu carnet: ").strip()
+    receptor = input("Carnet del estudiante al que enviarás la solicitud: ").strip()
+
+    resultado = red.enviar_solicitud(emisor, receptor)
+
+    if resultado is Resultado.OK:
+        print("Solicitud enviada correctamente.")
+    else:
+        print(f"No se pudo enviar. {resultado.value}")
+
+
+def ver_pendientes(red: RedSocial):
+    print("\n--- SOLICITUDES PENDIENTES ---")
+
+    carnet = input("Tu carnet: ").strip()
+
+    if not red.existe_estudiante(carnet):
+        print("El estudiante no está registrado.")
+        return
+
+    pendientes = red.consultar_solicitudes_pendientes(carnet)
+
+    if not pendientes:
+        print("No tienes solicitudes pendientes.")
+        return
+
+    print("(de la más antigua a la más reciente)")
+
+    for solicitud in pendientes:
+        print(solicitud)
+
+    print(f"\nTotal pendientes: {len(pendientes)}")
+
+
+def aceptar_solicitud(red: RedSocial):
+    print("\n--- ACEPTAR SOLICITUD ---")
+
+    receptor = input("Tu carnet: ").strip()
+    emisor = input(
+        "Carnet de quien te la envió (Enter = la más antigua): "
+    ).strip()
+
+    resultado = red.aceptar_solicitud(receptor, emisor or None)
+
+    if resultado is Resultado.OK:
+        print("Solicitud aceptada. Ahora son amigos.")
+    else:
+        print(f"No se pudo aceptar. {resultado.value}")
+
+
+def rechazar_solicitud(red: RedSocial):
+    print("\n--- RECHAZAR SOLICITUD ---")
+
+    receptor = input("Tu carnet: ").strip()
+    emisor = input(
+        "Carnet de quien te la envió (Enter = la más antigua): "
+    ).strip()
+
+    resultado = red.rechazar_solicitud(receptor, emisor or None)
+
+    if resultado is Resultado.OK:
+        print("Solicitud rechazada.")
+    else:
+        print(f"No se pudo rechazar. {resultado.value}")
+
+
+def procesar_notificaciones(red: RedSocial):
+    print("\n--- NOTIFICACIONES ---")
+
+    carnet = input("Tu carnet: ").strip()
+
+    if not red.existe_estudiante(carnet):
+        print("El estudiante no está registrado.")
+        return
+
+    notificaciones = red.procesar_notificaciones(carnet)
+
+    if not notificaciones:
+        print("No tienes notificaciones pendientes.")
+        return
+
+    for notificacion in notificaciones:
+        print(notificacion)
+
+    print(f"\nNotificaciones procesadas: {len(notificaciones)}")
+
+
 def main():
     red = RedSocial()
 
@@ -194,8 +290,23 @@ def main():
         elif opcion == "8": 
             mostrar_sugerencias(red) 
 
-        elif opcion == "9": 
-            print("Gracias por utilizar Red Estudiantil.") 
+        elif opcion == "9":
+            enviar_solicitud(red)
+
+        elif opcion == "10":
+            ver_pendientes(red)
+
+        elif opcion == "11":
+            aceptar_solicitud(red)
+
+        elif opcion == "12":
+            rechazar_solicitud(red)
+
+        elif opcion == "13":
+            procesar_notificaciones(red)
+
+        elif opcion == "0":
+            print("Gracias por utilizar Red Estudiantil.")
             break
 
         else: 
