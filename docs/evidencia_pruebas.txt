@@ -1,0 +1,41 @@
+EVIDENCIA DE PRUEBAS - Solicitudes, notificaciones y colas
+Python 3.12.3 | probado con grafo.py, tabla_hash.py y motor_sugerencias.py de la rama integracion-tabla-hash
+
+$ python -m tests.test_solicitudes
+PRUEBA 1: La cola respeta el orden FIFO
+PRUEBA 2: Cola vacía manejada correctamente
+PRUEBA 3: Envío de solicitud correcto
+PRUEBA 4: Rechazo de solicitud a uno mismo correcto
+PRUEBA 5: Rechazo de solicitud duplicada correcto
+PRUEBA 6: Rechazo de solicitud inversa pendiente correcto
+PRUEBA 7: Rechazo de estudiantes inexistentes correcto
+PRUEBA 8: Validación de datos vacíos correcta
+PRUEBA 9: Aceptación de solicitud y amistad en el grafo correctas
+PRUEBA 10: Rechazo de solicitud correcto
+PRUEBA 11: Se puede reenviar una solicitud rechazada
+PRUEBA 12: Aceptar o rechazar sin solicitud pendiente correcto
+PRUEBA 13: Rechazo de solicitud entre amigos correcto
+PRUEBA 14: Solicitudes atendidas en orden FIFO
+PRUEBA 15: Extraer del medio conserva el orden FIFO
+PRUEBA 16: Notificaciones procesadas en orden FIFO
+PRUEBA 17: Procesar notificaciones con cola vacía correcto
+PRUEBA 18: Notificaciones independientes por estudiante
+PRUEBA 19: Registro crea el nodo en el grafo
+PRUEBA 20: Amistades por solicitudes alimentan el BFS
+PRUEBA 21: Amistad registrada directo bloquea nuevas solicitudes
+PRUEBA 22: Sugerencias a partir de amistades por solicitudes
+
+Todas las pruebas finalizaron correctamente.
+
+$ python -m tests.test_estudiantes
+PRUEBA 1: Registro correcto
+PRUEBA 2: Rechazo de carnets duplicados correcto
+PRUEBA 3: Búsqueda correcta
+PRUEBA 4: Listado correcto
+PRUEBA 5: Edición correcta
+PRUEBA 6: Rechazo de edición de estudiante inexistente
+PRUEBA 7: Integración de RedSocial correcta
+PRUEBA 8: Rechazo de datos vacíos correcto
+PRUEBA 9: Conteo de estudiantes correcto
+
+Todas las pruebas finalizaron correctamente.
