@@ -21,10 +21,16 @@ Registrar relaciones de amistad entre estudiantes existentes.
 Consultar los amigos de un estudiante.
 Obtener sugerencias de amistad mediante el algoritmo BFS.
 Calcular los grados de separación entre estudiantes conectados.
+Enviar solicitudes de amistad.
+Consultar las solicitudes de amistad pendientes.
+Aceptar solicitudes de amistad.
+Rechazar solicitudes de amistad.
+Procesar notificaciones.
 
 3 Tecnologías utilizadas
 
 Python 3.
+
 Visual Studio Code como entorno de desarrollo.
 Git para el control de versiones.
 GitHub para alojar el repositorio del proyecto.
@@ -59,7 +65,7 @@ src/red_social.py: coordina las operaciones de registro, búsqueda, listado, edi
 src/modelos/estudiante.py: define el modelo de estudiante y sus datos básicos, así como los métodos para actualizar y consultar su información.
 src/estructuras/tabla_hash.py: administra los estudiantes mediante una tabla hash implementada con un diccionario de Python. Permite registrar, buscar, listar, editar y contar estudiantes, así como comprobar la existencia de carnets.
 src/estructuras/grafo.py: representa las relaciones de amistad entre estudiantes y permite consultar sus conexiones y calcular distancias mediante BFS.
-src/servicios/__init__.py: permite organizar el directorio de servicios como un paquete de Python.
+src/servicios/init.py: permite organizar el directorio de servicios como un paquete de Python.
 src/servicios/motor_sugerencias.py: genera sugerencias de amistad utilizando las conexiones del grafo y las distancias entre estudiantes.
 tests/test_estudiantes.py: contiene las pruebas del módulo de estudiantes.
 docs/arquitectura.md: documenta la arquitectura y las decisiones técnicas del proyecto.
@@ -67,9 +73,9 @@ docs/arquitectura.md: documenta la arquitectura y las decisiones técnicas del p
 5 Requisitos
 
 Python 3 instalado.
+
 Git, si se desea clonar el repositorio.
 Un editor de código, como Visual Studio Code.
-
 El módulo utiliza las bibliotecas estándar de Python y no requiere dependencias externas adicionales según la implementación actual.
 
 6 Ejecución del proyecto
@@ -88,6 +94,11 @@ Consultar cantidad de estudiantes.
 Registrar amistad.
 Consultar amigos.
 Obtener sugerencias de amistad.
+Enviar solicitud de amistad.
+Ver solicitudes pendientes.
+Aceptar solicitud de amistad.
+Rechazar solicitud de amistad.
+Procesar notificaciones.
 Salir.
 
 7 Ejecución de las pruebas
@@ -99,6 +110,8 @@ python -m tests.test_estudiantes
 Las pruebas del módulo de estudiantes verifican el registro, la validación de carnets duplicados, la búsqueda, el listado, la edición, el rechazo de estudiantes inexistentes, la validación de datos vacíos, la integración con la clase RedSocial y el conteo de estudiantes.
 
 Se ejecutaron nueve pruebas del módulo de estudiantes, todas con resultados satisfactorios. También se realizaron pruebas manuales para comprobar el registro de amistades, la consulta de amigos y la generación de sugerencias con grados de separación.
+
+Las funcionalidades de solicitudes de amistad y notificaciones deben probarse por separado para confirmar su funcionamiento.
 
 8 Responsable del módulo de estudiantes
 
@@ -114,6 +127,6 @@ La integración con los módulos de los demás integrantes debe respetar los con
 
 El proyecto utiliza Git para controlar los cambios y GitHub para alojar el repositorio y facilitar la colaboración.
 
-Se trabajó con ramas para desarrollar e integrar modificaciones de manera organizada. Los cambios de integración se publicaron en la rama integracion-tabla-hash, mediante el commit 33ad9b5, que incluye correcciones en la tabla hash, el grafo, el motor de sugerencias, la estructura del proyecto y el menú principal.
+Se trabajó con ramas para desarrollar e integrar modificaciones de manera organizada. Los cambios de integración se publicaron en la rama integracion-tabla-hash. El commit 33ad9b5 incluye correcciones en la tabla hash, el grafo, el motor de sugerencias, la estructura del proyecto y el menú principal.
 
 Posteriormente, se abrió una solicitud de incorporación de cambios (Pull Request) hacia la rama main de GitHub. La incorporación definitiva depende de que dicha solicitud se haya fusionado.
