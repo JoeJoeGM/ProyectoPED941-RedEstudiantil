@@ -12,7 +12,11 @@ class RedSocial:
         self,
         carnet: str,
         nombre: str,
-        carrera: str
+        carrera: str,
+        correo: str = "",
+        ciclo: str = "",
+        materias: list | None = None,
+        password_hash: str = "",
     ) -> bool:
         carnet = carnet.strip()
         nombre = nombre.strip()
@@ -21,7 +25,15 @@ class RedSocial:
         if not carnet or not nombre or not carrera:
             return False
 
-        estudiante = Estudiante(carnet, nombre, carrera)
+        estudiante = Estudiante(
+            carnet,
+            nombre,
+            carrera,
+            correo=correo,
+            ciclo=ciclo,
+            materias=materias,
+            password_hash=password_hash,
+        )
         return self.estudiantes.registrar(estudiante)
 
     def buscar_estudiante(self, carnet: str):
