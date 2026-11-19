@@ -12,7 +12,7 @@ async function request(method, path, body) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  if (res.status === 401) {
+  if (res.status === 401 && token) {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem("udb_user");
     location.hash = "#/login";

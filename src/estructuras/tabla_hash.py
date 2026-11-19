@@ -36,6 +36,28 @@ class TablaHashEstudiantes:
 
         estudiante.actualizar_datos(nombre, carrera)
         return True
+    def buscar_por_texto(self, texto: str) -> list:
+        termino = texto.strip().lower()
 
+        if not termino:
+            return self.listar_todos()
+
+        resultados = []
+
+        for estudiante in self.tabla.values():
+            campos = (
+                estudiante.carnet,
+                estudiante.nombre,
+                estudiante.carrera,
+                *estudiante.materias,
+            )
+
+            if any(termino in campo.lower() for campo in campos):
+                resultados.append(estudiante)
+
+        return resultados
+    
+
+    
     def cantidad(self) -> int:
         return len(self.tabla)

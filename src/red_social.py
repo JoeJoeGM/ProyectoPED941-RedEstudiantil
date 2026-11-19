@@ -43,6 +43,9 @@ class RedSocial:
     def listar_estudiantes(self) -> list:
         return self.estudiantes.listar_todos()
 
+    def buscar_por_texto(self, texto: str) -> list:
+        return self.estudiantes.buscar_por_texto(texto)
+
     def editar_estudiante(
         self,
         carnet: str,

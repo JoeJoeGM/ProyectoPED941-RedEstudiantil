@@ -17,6 +17,18 @@ function getRoute() {
 
 async function render() {
   const id = getRoute();
+  const token = localStorage.getItem("udb_token");
+
+  if (!token && id !== "login") {
+    location.hash = "#/login";
+    return;
+  }
+
+  if (token && id === "login") {
+    location.hash = "#/muro";
+    return;
+  }
+
   const loader = routes[id] || routes.login;
   const container = document.querySelector("#page");
   container.innerHTML = "";
@@ -53,7 +65,13 @@ async function render() {
   document.body.dataset.route = id;
 }
 
-document.querySelector("#logout").addEventListener("click", () => {
+document.querySelector("#logout").addEventListener("click", async () => {
+  try {
+    await api.post("/auth/logout");
+  } catch {
+    // La sesión local se limpia igual.
+  }
+
   localStorage.removeItem("udb_token");
   localStorage.removeItem("udb_user");
   location.hash = "#/login";
