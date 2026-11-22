@@ -1,12 +1,20 @@
-from src.modelos.estudiante import Estudiante
+﻿from src.modelos.estudiante import Estudiante
 from src.estructuras.tabla_hash import TablaHashEstudiantes
 from src.estructuras.grafo import Grafo
+from src.servicios.gestor_solicitudes import GestorSolicitudes
+from src.servicios.notificaciones_service import NotificacionesService
 
 
 class RedSocial:
     def __init__(self):
         self.estudiantes = TablaHashEstudiantes()
-        self.grafo= Grafo()
+        self.grafo = Grafo()
+        self.solicitudes = GestorSolicitudes(
+            self.estudiantes, self.grafo
+        )
+        self.notificaciones = NotificacionesService(
+            self.solicitudes
+        )
 
     def registrar_estudiante(
         self,
@@ -34,7 +42,12 @@ class RedSocial:
             materias=materias,
             password_hash=password_hash,
         )
-        return self.estudiantes.registrar(estudiante)
+        registrado = self.estudiantes.registrar(estudiante)
+
+        if registrado:
+            self.grafo.agregar_nodo(carnet)
+
+        return registrado
 
     def buscar_estudiante(self, carnet: str):
         carnet = carnet.strip()
@@ -66,7 +79,7 @@ class RedSocial:
 
     def cantidad_estudiantes(self) -> int:
         return self.estudiantes.cantidad()
-        
+
     def registrar_amistad(self, carnet1: str, carnet2: str) -> bool:
         carnet1 = carnet1.strip()
         carnet2 = carnet2.strip()
@@ -103,3 +116,28 @@ class RedSocial:
 
         motor = MotorSugerencias(self.grafo, self)
         return motor.obtener_sugerencias(carnet)
+
+    # SOLICITUDES
+
+    def enviar_solicitud(self, emisor: str, receptor: str):
+        return self.solicitudes.enviar_solicitud(emisor, receptor)
+
+    def consultar_solicitudes_pendientes(self, receptor: str):
+        return self.solicitudes.consultar_pendientes(receptor)
+
+    def aceptar_solicitud(self, receptor: str, emisor: str = None):
+        return self.solicitudes.aceptar_solicitud(receptor, emisor)
+
+    def rechazar_solicitud(self, receptor: str, emisor: str = None):
+        return self.solicitudes.rechazar_solicitud(receptor, emisor)
+
+    # NOTIFICACIONES
+
+    def consultar_notificaciones(self, carnet: str):
+        return self.notificaciones.consultar_notificaciones(carnet)
+
+    def cantidad_notificaciones(self, carnet: str):
+        return self.notificaciones.cantidad_notificaciones(carnet)
+
+    def procesar_notificaciones(self, carnet: str):
+        return self.notificaciones.procesar_notificaciones(carnet)
