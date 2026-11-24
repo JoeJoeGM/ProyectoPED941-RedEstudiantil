@@ -12,7 +12,7 @@ const routes = {
 };
 
 function getRoute() {
-  return (location.hash.replace(/^#\//, "") || "login").split("?")[0];
+    return (location.hash.replace(/^#\/?/, "") || "login").split("?")[0];
 }
 
 async function render() {
