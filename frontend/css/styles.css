@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0b0d10;
+  color: #e8eaed;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+#sidebar {
+  background: #14171c;
+  padding: 1.5rem;
+}
+
+#page {
+  padding: 2rem;
+}
+
+a {
+  color: #93c5fd;
+  text-decoration: none;
+}

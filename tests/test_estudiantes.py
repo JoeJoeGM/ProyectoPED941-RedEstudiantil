@@ -3,7 +3,7 @@ from src.estructuras.tabla_hash import TablaHashEstudiantes
 from src.red_social import RedSocial
 
 
-def probar_registro():
+def test_registro():
     tabla = TablaHashEstudiantes()
 
     estudiante = Estudiante(
@@ -18,7 +18,7 @@ def probar_registro():
     print("PRUEBA 1: Registro correcto")
 
 
-def probar_carnet_duplicado():
+def test_carnet_duplicado():
     tabla = TablaHashEstudiantes()
 
     estudiante1 = Estudiante(
@@ -43,7 +43,7 @@ def probar_carnet_duplicado():
     print("PRUEBA 2: Rechazo de carnets duplicados correcto")
 
 
-def probar_busqueda():
+def test_busqueda():
     tabla = TablaHashEstudiantes()
 
     estudiante = Estudiante(
@@ -62,7 +62,7 @@ def probar_busqueda():
     print("PRUEBA 3: Búsqueda correcta")
 
 
-def probar_listado():
+def test_listado():
     tabla = TablaHashEstudiantes()
 
     tabla.registrar(
@@ -80,7 +80,7 @@ def probar_listado():
     print("PRUEBA 4: Listado correcto")
 
 
-def probar_edicion():
+def test_edicion():
     tabla = TablaHashEstudiantes()
 
     tabla.registrar(
@@ -103,7 +103,7 @@ def probar_edicion():
     print("PRUEBA 5: Edición correcta")
 
 
-def probar_edicion_de_inexistente():
+def test_edicion_de_inexistente():
     tabla = TablaHashEstudiantes()
 
     resultado = tabla.editar(
@@ -117,7 +117,7 @@ def probar_edicion_de_inexistente():
     print("PRUEBA 6: Rechazo de edición de estudiante inexistente")
 
 
-def probar_red_social():
+def test_red_social():
     red = RedSocial()
 
     resultado = red.registrar_estudiante(
@@ -136,7 +136,7 @@ def probar_red_social():
     print("PRUEBA 7: Integración de RedSocial correcta")
 
 
-def probar_datos_vacios():
+def test_datos_vacios():
     red = RedSocial()
 
     resultado = red.registrar_estudiante(
@@ -150,7 +150,7 @@ def probar_datos_vacios():
     print("PRUEBA 8: Rechazo de datos vacíos correcto")
 
 
-def probar_cantidad():
+def test_cantidad():
     red = RedSocial()
 
     red.registrar_estudiante(
@@ -171,15 +171,15 @@ def probar_cantidad():
 
 
 def main():
-    probar_registro()
-    probar_carnet_duplicado()
-    probar_busqueda()
-    probar_listado()
-    probar_edicion()
-    probar_edicion_de_inexistente()
-    probar_red_social()
-    probar_datos_vacios()
-    probar_cantidad()
+    test_registro()
+    test_carnet_duplicado()
+    test_busqueda()
+    test_listado()
+    test_edicion()
+    test_edicion_de_inexistente()
+    test_red_social()
+    test_datos_vacios()
+    test_cantidad()
 
     print("\nTodas las pruebas finalizaron correctamente.")
 
