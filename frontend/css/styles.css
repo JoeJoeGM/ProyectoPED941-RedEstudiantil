@@ -1,13 +1,35 @@
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
 :root {
   color-scheme: dark;
   font-family: system-ui, sans-serif;
+
+  --fondo: #0b0d10;
+  --panel: #14171c;
+  --tarjeta: #191e26;
+  --borde: #292f39;
+  --texto: #e8eaed;
+  --secundario: #9aa0a6;
+  --azul: #3b82f6;
+  --verde: #22c55e;
+  --rojo: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #0b0d10;
-  color: #e8eaed;
+  background: var(--fondo);
+  color: var(--texto);
 }
+
+/* =========================
+   ESTRUCTURA PRINCIPAL
+========================= */
 
 #app {
   display: grid;
@@ -16,15 +38,234 @@ body {
 }
 
 #sidebar {
-  background: #14171c;
+  background: var(--panel);
   padding: 1.5rem;
+}
+
+#sidebar h1 {
+  font-size: 1.8rem;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+#sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+#sidebar a {
+  color: #93c5fd;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+#sidebar a:hover {
+  color: white;
+}
+
+#sidebar a.active {
+  color: white;
+  font-weight: bold;
 }
 
 #page {
   padding: 2rem;
+  min-width: 0;
 }
 
-a {
-  color: #93c5fd;
-  text-decoration: none;
+/* =========================
+   TÍTULOS Y TEXTO
+========================= */
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+p {
+  line-height: 1.6;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--borde);
+  margin: 1.5rem 0;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+input,
+textarea {
+  background: #202630;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  padding: 0.7rem;
+  outline: none;
+  max-width: 100%;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 2px #3b82f633;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  color: white;
+  background: #374151;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#form-solicitud button {
+  background: var(--azul);
+}
+
+#form-solicitud button:hover {
+  background: #2563eb;
+}
+
+.aceptar {
+  background: #15803d;
+}
+
+.aceptar:hover {
+  background: var(--verde);
+}
+
+.rechazar {
+  background: #991b1b;
+}
+
+.rechazar:hover {
+  background: var(--rojo);
+}
+
+#logout {
+  margin-top: 1rem;
+  background: #374151;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.solicitud-card,
+.card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+  max-width: 750px;
+  transition: border-color 0.2s;
+}
+
+.solicitud-card:hover,
+.card:hover {
+  border-color: #3b82f680;
+}
+
+.solicitud-card h3,
+.card h3 {
+  margin-top: 0;
+}
+
+.solicitud-card button {
+  margin-right: 0.4rem;
+}
+
+/* =========================
+   MENSAJES
+========================= */
+
+.success {
+  color: var(--verde);
+  margin-top: 1rem;
+}
+
+.error {
+  color: #f87171;
+  margin-top: 1rem;
+}
+
+#cantidad {
+  color: var(--secundario);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  #app {
+    grid-template-columns: 1fr;
+  }
+
+  #sidebar {
+    padding: 1rem;
+  }
+
+  #sidebar h1 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  #sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  #page {
+    padding: 1.2rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  #form-solicitud {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+
+  #form-solicitud input {
+    width: 100%;
+  }
 }
