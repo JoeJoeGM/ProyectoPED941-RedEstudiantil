@@ -156,16 +156,22 @@ def test_rechazar_eliminacion_de_otro_usuario():
     assert len(servicio.listar()) == 1
 
 
-def test_rechazar_publicacion_en_grupo_sin_servicio():
+def test_crear_publicacion_en_grupo():
     red = preparar_red()
     servicio = PublicacionesService(red)
 
-    with pytest.raises(ValueError):
-        servicio.crear(
-            "QR250309",
-            "Publicación de grupo",
-            grupo_id=1,
-        )
+    publicacion = servicio.crear(
+        "QR250309",
+        "Publicación de grupo",
+        grupo_id=1,
+    )
+
+    assert publicacion.grupo_id == 1
+
+    publicaciones_grupo = servicio.listar(grupo_id=1)
+
+    assert len(publicaciones_grupo) == 1
+    assert publicaciones_grupo[0].id == publicacion.id
 
 
 def test_eliminar_todas_las_publicaciones():

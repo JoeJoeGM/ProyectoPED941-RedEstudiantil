@@ -19,31 +19,39 @@ class PublicacionesService:
         if not contenido or not contenido.strip():
             raise ValueError("El contenido no puede estar vacío.")
 
-        if grupo_id is not None:
-            raise ValueError(
-                "Las publicaciones en grupos todavía no están disponibles."
-            )
-
         return self.lista.crear_publicacion(
             carnet,
             contenido,
             grupo_id,
         )
 
-    def listar(self, limite=20, antes_de=None):
-        return self.lista.listar_paginado(limite, antes_de)
+    def listar(self, limite=20, antes_de=None, grupo_id=None):
+        return self.lista.listar_paginado(
+            limite,
+            antes_de,
+            grupo_id,
+        )
 
-    def recientes(self, cantidad=3):
-        return self.lista.consultar_recientes(cantidad)
+    def recientes(self, cantidad=3, grupo_id=None):
+        return self.lista.consultar_recientes(
+            cantidad,
+            grupo_id,
+        )
 
-    def buscar(self, texto):
+    def buscar(self, texto, grupo_id=None):
         if not texto or not texto.strip():
             raise ValueError("Debes escribir algo para buscar.")
 
-        return self.lista.buscar_por_texto(texto)
+        return self.lista.buscar_por_texto(
+            texto,
+            grupo_id,
+        )
 
-    def navegar(self, id_publicacion):
-        resultado = self.lista.navegar(id_publicacion)
+    def navegar(self, id_publicacion, grupo_id=None):
+        resultado = self.lista.navegar(
+            id_publicacion,
+            grupo_id,
+        )
 
         if resultado is None:
             raise ValueError("La publicación no existe.")
