@@ -1,4 +1,5 @@
-﻿from datetime import datetime
+﻿
+from datetime import datetime
 import unicodedata
 
 from src.modelos.publicacion import Publicacion
@@ -54,31 +55,35 @@ class ListaDoblementeEnlazada:
 
         return publicacion
 
-    def consultar_publicaciones(self):
+    def consultar_publicaciones(self, grupo_id=None):
         publicaciones = []
         actual = self.primero
 
         while actual is not None:
-            publicaciones.append(actual.publicacion)
+            if actual.publicacion.grupo_id == grupo_id:
+                publicaciones.append(actual.publicacion)
+
             actual = actual.siguiente
 
         return publicaciones
 
-    def recorrer_adelante(self):
-        return self.consultar_publicaciones()
+    def recorrer_adelante(self, grupo_id=None):
+        return self.consultar_publicaciones(grupo_id)
 
-    def recorrer_atras(self):
+    def recorrer_atras(self, grupo_id=None):
         publicaciones = []
         actual = self.ultimo
 
         while actual is not None:
-            publicaciones.append(actual.publicacion)
+            if actual.publicacion.grupo_id == grupo_id:
+                publicaciones.append(actual.publicacion)
+
             actual = actual.anterior
 
         return publicaciones
 
-    def consultar_recientes(self, cantidad=3):
-        return self.recorrer_atras()[:cantidad]
+    def consultar_recientes(self, cantidad=3, grupo_id=None):
+        return self.recorrer_atras(grupo_id)[:cantidad]
 
     def buscar_publicacion(self, id_publicacion):
         actual = self.primero
@@ -101,7 +106,7 @@ class ListaDoblementeEnlazada:
             if unicodedata.category(caracter) != "Mn"
         )
 
-    def buscar_por_texto(self, texto):
+    def buscar_por_texto(self, texto, grupo_id=None):
         if not texto or not texto.strip():
             raise ValueError("Debes escribir algo para buscar.")
 
@@ -111,12 +116,14 @@ class ListaDoblementeEnlazada:
         actual = self.ultimo
 
         while actual is not None:
-            contenido = self.normalizar_texto(
-                actual.publicacion.contenido
-            )
+            publicacion = actual.publicacion
+            contenido = self.normalizar_texto(publicacion.contenido)
 
-            if termino in contenido:
-                resultados.append(actual.publicacion)
+            if (
+                publicacion.grupo_id == grupo_id
+                and termino in contenido
+            ):
+                resultados.append(publicacion)
 
             actual = actual.anterior
 
@@ -146,29 +153,30 @@ class ListaDoblementeEnlazada:
 
         return True
 
-    def navegar(self, id_publicacion):
-        nodo = self.buscar_publicacion(id_publicacion)
+    def navegar(self, id_publicacion, grupo_id=None):
+        publicaciones = self.consultar_publicaciones(grupo_id)
 
-        if nodo is None:
-            return None
+        for indice, publicacion in enumerate(publicaciones):
+            if publicacion.id == id_publicacion:
+                return {
+                    "actual": publicacion,
+                    "anterior": (
+                        publicaciones[indice - 1]
+                        if indice > 0 else None
+                    ),
+                    "siguiente": (
+                        publicaciones[indice + 1]
+                        if indice < len(publicaciones) - 1 else None
+                    ),
+                }
 
-        return {
-            "actual": nodo.publicacion,
-            "anterior": (
-                nodo.anterior.publicacion
-                if nodo.anterior else None
-            ),
-            "siguiente": (
-                nodo.siguiente.publicacion
-                if nodo.siguiente else None
-            ),
-        }
+        return None
 
-    def listar_paginado(self, limite=20, antes_de=None):
+    def listar_paginado(self, limite=20, antes_de=None, grupo_id=None):
         if limite < 1:
             raise ValueError("El límite debe ser mayor que cero.")
 
-        publicaciones = self.recorrer_atras()
+        publicaciones = self.recorrer_atras(grupo_id)
 
         if antes_de is not None:
             publicaciones = [
