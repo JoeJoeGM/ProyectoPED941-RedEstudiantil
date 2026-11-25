@@ -409,11 +409,11 @@ def probar_registro_crea_nodo_en_el_grafo():
     red = crear_red()
 
     for carnet in ["GM251189", "A1251265", "DP250157", "LG2562"]:
-        assert carnet in red.grafo.adyasencia
+        assert carnet in red.grafo.adyacencia
 
     # Un registro rechazado (duplicado) no deja nada raro en el grafo.
     assert red.registrar_estudiante("GM251189", "Otro", "X") is False
-    assert len(red.grafo.adyasencia) == 4
+    assert len(red.grafo.adyacencia) == 4
 
     print("PRUEBA 19: Registro crea el nodo en el grafo")
 

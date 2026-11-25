@@ -210,7 +210,7 @@ export default {
         boton.textContent = "Enviando…";
 
         try {
-          await api.post("/solicitudes", { para: carnet });
+          await api.post("/solicitudes", { receptor: carnet });
           pendientes.set(carnet, "enviada");
           avisar(ui, `Solicitud enviada a ${estudiante?.nombre ?? carnet}.`, "success");
         } catch (error) {

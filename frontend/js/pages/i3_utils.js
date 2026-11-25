@@ -36,11 +36,22 @@ export function mensajeDeError(error) {
 
 // ---- puntos de contacto con ui.js ------------------------------------
 export function avisar(ui, mensaje, tipo = "info") {
-  ui.toast(mensaje, tipo);
+  if (typeof ui?.toast === "function") {
+    ui.toast(mensaje, tipo);
+    return;
+  }
+
+  // Respaldo sin ui.js (I4): la acción no debe romperse por el aviso.
+  if (tipo === "error") console.error(mensaje);
+  else console.info(mensaje);
 }
 
 export function confirmar(ui, mensaje) {
-  return ui.confirmar(mensaje);
+  if (typeof ui?.confirmar === "function") {
+    return ui.confirmar(mensaje);
+  }
+
+  return Promise.resolve(window.confirm(mensaje));
 }
 
 export function tiempo(ui, fecha) {
