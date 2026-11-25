@@ -3,6 +3,9 @@ from src.estructuras.tabla_hash import TablaHashEstudiantes
 from src.estructuras.grafo import Grafo
 from src.servicios.gestor_solicitudes import GestorSolicitudes
 from src.servicios.notificaciones_service import NotificacionesService
+from src.servicios.publicaciones_service import PublicacionesService
+from src.servicios.grupos_service import GruposService
+from src.servicios.motor_sugerencias import MotorSugerencias
 
 
 class RedSocial:
@@ -14,6 +17,13 @@ class RedSocial:
         )
         self.notificaciones = NotificacionesService(
             self.solicitudes
+        )
+        self.publicaciones = PublicacionesService(self)
+        self.grupos = GruposService(
+            self.estudiantes, self.publicaciones
+        )
+        self.motor_sugerencias = MotorSugerencias(
+            self.grafo, self.estudiantes
         )
 
     def registrar_estudiante(
@@ -112,10 +122,7 @@ class RedSocial:
         return amigos
 
     def obtener_sugerencias(self, carnet: str) -> list:
-        from src.servicios.motor_sugerencias import MotorSugerencias
-
-        motor = MotorSugerencias(self.grafo, self)
-        return motor.obtener_sugerencias(carnet)
+        return self.motor_sugerencias.obtener_sugerencias(carnet)
 
     # SOLICITUDES
 

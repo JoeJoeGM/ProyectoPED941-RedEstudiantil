@@ -30,6 +30,7 @@ def create_app(con_seed:bool=True)->FastAPI:
     if con_seed:
         cargar_datos(red)
     app.state.red = red
+    app.state.publicaciones_lista = red.publicaciones.lista
     app.state.tokens = {}
 
     for router in (
