@@ -2,7 +2,6 @@ from typing import Generic, Iterator, List, Optional, TypeVar
 
 T = TypeVar("T")
 
-
 class _NodoCola(Generic[T]):
     def __init__(self, dato: T):
         self.dato = dato

@@ -24,16 +24,14 @@ class GruposService:
     """
     Grupos de trabajo.
 
-    Reglas:
+    Reglas que se aplican en  para los grupos:
     - El creador queda como miembro automáticamente.
-    - Cualquiera puede unirse a sí mismo; un miembro puede agregar a otro.
-    - Solo el creador puede quitar a otro miembro; cualquiera puede salir.
+    - Cualquiera puede unirse a sí mismo, un miembro puede agregar a otro.
+    - Solo el creador puede quitar a otro miembro, cualquiera puede salir.
     - Publicar en el grupo requiere ser miembro.
-    - Si el creador sale, el cargo pasa al miembro más antiguo que queda; si
+    - Si el creador sale, el cargo pasa al miembro más antiguo que queda, si
       no queda nadie, el grupo se elimina.
 
-    No importa RedSocial: recibe la tabla de estudiantes y el servicio de
-    publicaciones por constructor.
     """
 
     NOMBRE_MAX = 80
@@ -52,8 +50,7 @@ class GruposService:
         return grupo_id in self._grupos
 
     def es_miembro(self, grupo_id: int, carnet: str) -> bool:
-        """Útil para el servicio de publicaciones (grupo_id solo si es
-        miembro)."""
+        
         grupo = self._grupos.get(grupo_id)
         return grupo is not None and grupo.es_miembro((carnet or "").strip())
 
@@ -146,15 +143,14 @@ class GruposService:
         if self._publicaciones is None:
             raise RuntimeError("El servicio de publicaciones no está conectado.")
 
-        # El contenido vacío (y cualquier otra regla de la publicación) lo
-        # valida el servicio de publicaciones, que lanza ValueError.
+   
         publicacion = self._publicaciones.crear(carnet, contenido, grupo_id)
 
         return self._a_json(publicacion)
 
-    # ------------------------------------------------------------------
+
     # Auxiliares
-    # ------------------------------------------------------------------
+   
     def _grupo(self, grupo_id: int) -> Grupo:
         grupo = self._grupos.get(grupo_id)
 
@@ -198,15 +194,13 @@ class GruposService:
 
         listar = self._publicaciones.listar
 
-        # Si el servicio de publicaciones todavía no filtra por grupo no hay
-        # nada que mostrar; es preferible a mezclar el muro global con el
-        # grupo o a romper el detalle del grupo.
+
         if "grupo_id" not in inspect.signature(listar).parameters:
             return []
 
         resultado = listar(limite=limite, grupo_id=grupo_id)
 
-        # Acepta {"items": [...], "siguiente_cursor": ...} o una lista.
+        # Acepta {"items": ..., "siguiente_cursor": ...} o una lista.
         if isinstance(resultado, dict):
             resultado = resultado.get("items", [])
 

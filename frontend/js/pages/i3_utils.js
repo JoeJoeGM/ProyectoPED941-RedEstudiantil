@@ -1,11 +1,5 @@
-// Utilidades compartidas por sugerencias.js, directorio.js y grupos.js (I3).
-//
-// TODO lo que depende de js/ui.js (I4) está aquí, en un solo lugar. Contrato
-// que se espera de ui.js (según la guía del plan, sección 8.6):
-//   ui.toast(mensaje, tipo)      tipo: "success" | "error" | "info"
-//   ui.confirmar(mensaje)        devuelve una promesa que resuelve true/false
-//   ui.avatar(nombre)            devuelve HTML (texto) o un elemento
-//   ui.haceTiempo(fechaISO)      devuelve "Hace 5 min"
+// Utilidades compartidas por sugerencias.js, directorio.js y grupos.js.
+
 // Si la firma real es otra, se ajusta solo aquí.
 
 export const MUTED = "color:#9aa0a6";
@@ -41,7 +35,7 @@ export function avisar(ui, mensaje, tipo = "info") {
     return;
   }
 
-  // Respaldo sin ui.js (I4): la acción no debe romperse por el aviso.
+  // Respaldo sin ui.js: la acción no debe romperse por el aviso.
   if (tipo === "error") console.error(mensaje);
   else console.info(mensaje);
 }
@@ -71,7 +65,7 @@ export function avatarHtml(ui, nombre) {
   return `<span class="avatar" aria-hidden="true">${esc(iniciales(nombre))}</span>`;
 }
 
-// ---- piezas de HTML comunes ------------------------------------------
+// ---- piezas de HTML comunes ---------------------------------------
 export function chipsHtml(lista, clase = "chip") {
   return (lista ?? []).map((t) => `<span class="${clase}">${esc(t)}</span>`).join(" ");
 }

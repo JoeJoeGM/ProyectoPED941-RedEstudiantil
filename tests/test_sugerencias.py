@@ -1,5 +1,5 @@
 """
-Pruebas del grafo, el BFS y el motor de sugerencias (módulo I3).
+Pruebas del grafo, el BFS y el motor de sugerencias .
 
 Se ejecutan con pytest (-q) o directamente:
     python -m tests.test_sugerencias
@@ -11,7 +11,7 @@ from src.estructuras.tabla_hash import TablaHashEstudiantes
 from src.modelos.estudiante import Estudiante
 from src.servicios.motor_sugerencias import MotorSugerencias
 
-# Datos de demostración de la sección 10 del plan.
+# Datos de demostración 
 ESTUDIANTES_SEED = [
     ("GM251189", "Joel Ernesto Granados Mejía", "Ingeniería en Computación", ["PED", "MDBA"]),
     ("QR250309", "Karla Guadalupe Quintanilla Ramírez", "Ingeniería en Software", ["PED", "BD"]),
@@ -39,7 +39,7 @@ PENDIENTES_SEED = {
 def crear_estudiante(carnet, nombre, carrera, materias=None):
     estudiante = Estudiante(carnet, nombre, carrera)
     # Se asigna por atributo para funcionar con el modelo actual y con el
-    # extendido (materias, correo, ciclo...).
+    # extendido.
     estudiante.materias = list(materias or [])
     return estudiante
 
@@ -62,9 +62,9 @@ def carnets(sugerencias):
     return [s["carnet"] for s in sugerencias]
 
 
-# ----------------------------------------------------------------------
+
 # Grafo y BFS
-# ----------------------------------------------------------------------
+
 def test_grafo_distancias_bfs():
     tabla, grafo, _ = armar()
 
@@ -143,9 +143,9 @@ def test_atributo_adyacencia_bien_escrito():
     assert restos == [], f"Todavía usan el nombre antiguo: {restos}"
 
 
-# ----------------------------------------------------------------------
+
 # Motor de sugerencias
-# ----------------------------------------------------------------------
+
 def test_sugerencias_seed_para_joel():
     _, _, motor = armar()
     sugerencias = motor.obtener_sugerencias("GM251189")
@@ -329,10 +329,7 @@ def test_motor_acepta_la_fachada_en_lugar_de_la_tabla():
     assert len(motor.obtener_sugerencias("GM251189")) == 4
 
 
-# ----------------------------------------------------------------------
-# CP-08 a CP-12: portados de estructuras/pruebas/test_grafo_bfs.py (prototipo
-# con diccionarios) al modelo final, con los mismos datos y comprobaciones.
-# ----------------------------------------------------------------------
+
 ESTUDIANTES_CP = [
     ("GM251189", "Joel Granados", "Ingenieria", ["PED"]),
     ("A1251265", "Ana Lopez", "Ingenieria", ["PED"]),

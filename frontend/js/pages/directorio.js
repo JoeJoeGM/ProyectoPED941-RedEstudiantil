@@ -1,4 +1,4 @@
-// Directorio de estudiantes (I3): búsqueda en vivo, ver perfil y enviar
+// Directorio de estudiantes: búsqueda en vivo, ver perfil y enviar
 // solicitud. Consume GET /api/estudiantes, GET /api/estudiantes/{c}/amigos,
 // GET /api/solicitudes y POST /api/solicitudes.
 import {
@@ -20,8 +20,8 @@ export default {
     let estudiantes = [];
     let filtro = "";
     const amigos = new Set();
-    const pendientes = new Map();     // carnet -> "enviada" | "recibida"
-    const abiertos = new Set();       // perfiles desplegados
+    const pendientes = new Map();    // carnet -> "enviada"  "recibida"
+    const abiertos = new Set();   // perfiles desplegados
 
     const cabecera = () => cabeceraHtml(
       "Directorio",

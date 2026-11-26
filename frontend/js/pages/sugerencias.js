@@ -1,6 +1,8 @@
-// Sugerencias de amistad (I3): amigos de amigos a 2 grados, con afinidad
+// Sugerencias de amistad: amigos de amigos a 2 grados, con afinidad
 // académica. Consume GET /api/estudiantes/{carnet}/sugerencias y
 // POST /api/solicitudes.
+
+
 import {
   avatarHtml, avisar, cabeceraHtml, chipsHtml, errorHtml, esc,
   mensajeDeError, MUTED, skeletonHtml, vacioHtml,
@@ -19,7 +21,7 @@ export default {
     container.innerHTML = `<section class="page"></section>`;
     const root = container.firstElementChild;
 
-    const enviados = new Set();   // a quién ya se le envió solicitud desde aquí
+    const enviados = new Set(); // a quién ya se le envió solicitud desde aquí
     let sugerencias = [];
 
     const cabecera = () => cabeceraHtml(

@@ -90,10 +90,7 @@ AMISTADES = [
 
 def cargar_datos(red) -> None:
     """Carga los datos de demostración si la red está vacía.
-
-    Por ahora cubre estudiantes y amistades. Las solicitudes,
-    notificaciones, publicaciones y grupos se agregan cuando sus
-    servicios estén disponibles.
+ 
     """
     if red.cantidad_estudiantes() > 0:
         return
