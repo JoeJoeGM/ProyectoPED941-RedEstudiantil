@@ -1,8 +1,6 @@
 """
-Pruebas del servicio de grupos de trabajo (módulo I3).
+Pruebas del servicio de grupos de trabajo.
 
-Se ejecutan con pytest (-q) o directamente:
-    python -m tests.test_grupos
 """
 from datetime import datetime
 
@@ -22,7 +20,7 @@ JOEL, KARLA, JOSUE, ALEXIS, ANA = (
 
 
 class PublicacionFalsa:
-    """Objeto como el Publicacion de I2: el JSON lo arma convertir()."""
+    """Objeto como el Publicacion: el JSON lo arma convertir()."""
 
     def __init__(self, id_publicacion, carnet, contenido, grupo_id):
         self.id = id_publicacion
@@ -41,9 +39,7 @@ class PublicacionFalsa:
 
 
 class PublicacionesFalsas:
-    """Doble del PublicacionesService de I2: crear() y listar() devuelven
-    objetos, y convertir()/convertir_lista() arman el JSON. Con
-    soporta_grupos=False imita la versión actual, que todavía no los admite."""
+
 
     def __init__(self, estudiantes, soporta_grupos=True):
         self._estudiantes = estudiantes
@@ -59,7 +55,7 @@ class PublicacionesFalsas:
 
         if grupo_id is not None and not self._soporta_grupos:
             raise ValueError(
-                "Las publicaciones en grupos todavía no están disponibles."
+                
             )
 
         publicacion = PublicacionFalsa(
@@ -112,9 +108,9 @@ def carnets_de(grupo):
     return [m["carnet"] for m in grupo["miembros"]]
 
 
-# ----------------------------------------------------------------------
+
 # Crear y consultar
-# ----------------------------------------------------------------------
+
 def test_crear_grupo_deja_al_creador_como_miembro():
     servicio, _ = armar()
     grupo = servicio.crear(JOEL, "Estructuras de Datos - Equipo 3", "Etapa 3.")
@@ -136,7 +132,7 @@ def test_formato_del_grupo_segun_el_contrato():
         "id", "nombre", "descripcion", "creador",
         "miembros", "total_miembros", "fecha"
     }
-    assert grupo["descripcion"] == ""            # opcional
+    assert grupo["descripcion"] == ""         # opcional
 
 
 def test_ids_consecutivos_y_listado():
@@ -163,7 +159,7 @@ def test_crear_con_datos_invalidos():
     esperar(DatosInvalidos, servicio.crear, JOEL, "x" * 81)
     esperar(DatosInvalidos, servicio.crear, JOEL, "Ok", "y" * 301)
     esperar(NoEncontrado, servicio.crear, "NO_EXISTE", "Ok")
-    assert servicio.listar() == []               # no quedó nada a medias
+    assert servicio.listar() == []            # no quedó nada a medias
 
 
 def test_obtener_grupo_inexistente():
@@ -175,9 +171,9 @@ def test_obtener_grupo_inexistente():
     assert servicio.existe(99) is False
 
 
-# ----------------------------------------------------------------------
+
 # Miembros
-# ----------------------------------------------------------------------
+
 def test_cualquiera_puede_unirse_a_si_mismo():
     servicio, _ = armar()
     servicio.crear(JOEL, "G")
@@ -192,7 +188,7 @@ def test_unirse_dos_veces_es_conflicto():
     servicio, _ = armar()
     servicio.crear(JOEL, "G")
 
-    esperar(Conflicto, servicio.agregar_miembro, 1, JOEL, JOEL)   # el creador
+    esperar(Conflicto, servicio.agregar_miembro, 1, JOEL, JOEL)  # el creador
     servicio.agregar_miembro(1, ANA, ANA)
     esperar(Conflicto, servicio.agregar_miembro, 1, ANA, ANA)
     assert carnets_de(servicio.obtener(1)) == [JOEL, ANA]
@@ -235,7 +231,7 @@ def test_cualquiera_puede_salir_del_grupo():
     servicio.quitar_miembro(1, ANA, ANA)
 
     assert carnets_de(servicio.obtener(1)) == [JOEL]
-    esperar(NoEncontrado, servicio.quitar_miembro, 1, ANA, ANA)   # ya no está
+    esperar(NoEncontrado, servicio.quitar_miembro, 1, ANA, ANA)  # ya no está
 
 
 def test_el_creador_puede_quitar_a_otro_miembro():
@@ -256,7 +252,7 @@ def test_un_miembro_comun_no_puede_quitar_a_otro():
 
     esperar(PermisoDenegado, servicio.quitar_miembro, 1, KARLA, JOSUE)
     esperar(PermisoDenegado, servicio.quitar_miembro, 1, KARLA, JOEL)  # ni al creador
-    esperar(PermisoDenegado, servicio.quitar_miembro, 1, ANA, JOSUE)   # ni un extraño
+    esperar(PermisoDenegado, servicio.quitar_miembro, 1, ANA, JOSUE)  # ni un extraño
     assert carnets_de(servicio.obtener(1)) == [JOEL, KARLA, JOSUE]
 
 
@@ -307,9 +303,9 @@ def test_es_miembro():
     assert servicio.es_miembro(1, None) is False
 
 
-# ----------------------------------------------------------------------
+
 # Publicaciones del grupo
-# ----------------------------------------------------------------------
+
 def test_un_miembro_publica_en_el_grupo():
     servicio, publicaciones = armar()
     servicio.crear(JOEL, "G")
@@ -327,7 +323,7 @@ def test_publicar_sin_ser_miembro_es_403():
     servicio.crear(JOEL, "G")
 
     esperar(PermisoDenegado, servicio.publicar, 1, ANA, "Hola")
-    assert publicaciones.items == []            # no se llegó a crear nada
+    assert publicaciones.items == []     # no se llegó a crear nada
 
 
 def test_publicar_en_grupo_inexistente_es_404():
@@ -387,7 +383,7 @@ def test_publicar_devuelve_json_con_el_autor():
 
     publicacion = servicio.publicar(1, JOEL, "Hola")
 
-    assert isinstance(publicacion, dict)           # no un objeto Publicacion
+    assert isinstance(publicacion, dict)       # no un objeto Publicacion
     assert publicacion["autor_nombre"] == "Joel Granados"
     assert publicacion["grupo_id"] == 1
 
@@ -400,7 +396,7 @@ def test_si_publicaciones_aun_no_soporta_grupos_el_detalle_no_se_rompe():
 
     detalle = servicio.detalle(1)
 
-    assert detalle["publicaciones"] == []          # sin mezclar el muro global
+    assert detalle["publicaciones"] == []      # sin mezclar el muro global
     assert servicio.listar_publicaciones(1) == []
     esperar(ValueError, servicio.publicar, 1, JOEL, "Hola")   # 400 en la API
 
@@ -418,7 +414,7 @@ def test_sin_servicio_de_publicaciones():
     raise AssertionError("Se esperaba RuntimeError")
 
 
-# ----------------------------------------------------------------------
+# ---------------------------------
 def main():
     pruebas = [
         (nombre, funcion) for nombre, funcion in sorted(globals().items())

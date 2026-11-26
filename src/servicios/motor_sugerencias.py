@@ -14,7 +14,6 @@ def _normalizar(texto) -> str:
 
 def _materias_de(estudiante) -> List[str]:
     """Materias del estudiante como lista de texto, sin vacías ni repetidas.
-
     Si el modelo todavía no tiene el atributo, se asume que no tiene materias.
     """
     materias = getattr(estudiante, "materias", None) or []
@@ -39,7 +38,7 @@ def _materias_de(estudiante) -> List[str]:
 def _resolver_buscador(fuente) -> Callable:
     """Acepta la tabla de estudiantes (buscar) o la fachada RedSocial
     (buscar_estudiante), para no romper el menú de consola mientras se
-    migra la fachada."""
+    migra."""
     if hasattr(fuente, "buscar"):
         return fuente.buscar
 
@@ -48,13 +47,13 @@ def _resolver_buscador(fuente) -> Callable:
 
     raise TypeError(
         "MotorSugerencias necesita la tabla de estudiantes "
-        "(método buscar) o la fachada RedSocial (buscar_estudiante)."
+        "(método buscar) o RedSocial (buscar_estudiante)."
     )
 
 
 class MotorSugerencias:
     """
-    Sugerencias de amistad: amigos de amigos (exactamente 2 grados de
+    Sugerencias de amistad, amigos de amigos (exactamente 2 grados de
     separación en el grafo) que además tengan afinidad académica con el
     estudiante, es decir, que compartan carrera o al menos una materia.
 

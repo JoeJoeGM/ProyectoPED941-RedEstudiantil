@@ -9,7 +9,7 @@ from src.modelos.solicitud import Solicitud
 
 
 class Resultado(Enum):
-    """Resultado de una operación; el valor es el mensaje para el usuario."""
+    """Resultado de una operación, el valor es el mensaje para el usuario."""
 
     OK = "Operación realizada correctamente."
     DATOS_INVALIDOS = "Los carnets no pueden estar vacíos."
@@ -32,7 +32,7 @@ class GestorSolicitudes:
       primero).
     - _notificaciones: una Cola de Notificacion por destinatario.
     - _pares_pendientes: conjunto (emisor, receptor) para detectar
-      duplicados en O(1) sin recorrer la cola. Siempre se mantiene
+      duplicados sin recorrer la cola. Siempre se mantiene
       sincronizado con _pendientes.
     - Al aceptar una solicitud se crea la arista de amistad en el Grafo.
     """
@@ -46,9 +46,9 @@ class GestorSolicitudes:
         self._siguiente_id_solicitud = 1
         self._siguiente_id_notificacion = 1
 
-    # ------------------------------------------------------------------
+
     # Solicitudes
-    # ------------------------------------------------------------------
+ 
     def enviar_solicitud(self, emisor: str, receptor: str) -> Resultado:
         emisor = emisor.strip()
         receptor = receptor.strip()
@@ -92,7 +92,7 @@ class GestorSolicitudes:
 
     def consultar_pendientes(self, receptor: str) -> List[Solicitud]:
         """Solicitudes pendientes de un receptor, de la más antigua a la
-        más reciente. No las consume."""
+        más reciente."""
         cola = self._pendientes.get(receptor.strip())
 
         if cola is None:
@@ -105,7 +105,7 @@ class GestorSolicitudes:
         receptor: str,
         emisor: Optional[str] = None
     ) -> Resultado:
-        """Acepta la solicitud de `emisor`. Si emisor es None, acepta la
+        """Acepta la solicitud de emisor. Si emisor es None, acepta la
         más antigua (frente de la cola). Crea la amistad en el grafo."""
         resultado, solicitud = self._tomar_pendiente(receptor, emisor)
 
@@ -150,9 +150,9 @@ class GestorSolicitudes:
 
         return Resultado.OK
 
-    # ------------------------------------------------------------------
+   
     # Notificaciones
-    # ------------------------------------------------------------------
+   
     def consultar_notificaciones(self, carnet: str) -> List[Notificacion]:
         """Notificaciones en espera, en orden FIFO. No las consume."""
         cola = self._notificaciones.get(carnet.strip())
@@ -197,9 +197,9 @@ class GestorSolicitudes:
 
         return atendidas
 
-    # ------------------------------------------------------------------
+   
     # Auxiliares
-    # ------------------------------------------------------------------
+
     def _tomar_pendiente(
         self,
         receptor: str,
@@ -242,7 +242,7 @@ class GestorSolicitudes:
         emisor: str
     ) -> Optional[Solicitud]:
         """
-        Saca de la cola la solicitud de `emisor` sin romper el orden FIFO
+        Saca de la cola la solicitud de emisor sin romper el orden FIFO
         del resto: se desencolan todos los elementos una vez y se vuelven a
         encolar, salvo el buscado. Solo usa operaciones propias de la cola.
         """

@@ -1,7 +1,6 @@
 from datetime import datetime
 from typing import Callable, List
 
-
 class Grupo:
     """Grupo de trabajo: nombre, descripción, creador y miembros (carnets)."""
 

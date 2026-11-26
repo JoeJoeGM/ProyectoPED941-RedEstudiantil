@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class GrupoCrear(BaseModel):
     # Los campos son opcionales a propósito: la validación (y el 400 del
-    # contrato) la hace el servicio, no Pydantic (que respondería 422).
+    # contrato) la hace el servicio
     nombre: str = ""
     descripcion: str = ""
 

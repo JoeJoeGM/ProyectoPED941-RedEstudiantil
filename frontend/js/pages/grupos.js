@@ -1,4 +1,4 @@
-// Grupos de trabajo (I3): lista, crear, unirse/salir, miembros y publicaciones
+// Grupos de trabajo: lista, crear, unirse/salir, miembros y publicaciones
 // del grupo. Consume /api/grupos, /api/grupos/{id}/miembros,
 // /api/grupos/{id}/publicaciones y GET /api/estudiantes.
 import {
@@ -19,17 +19,17 @@ export default {
     const root = container.firstElementChild;
 
     let grupos = [];
-    let grupo = null;          // detalle abierto (null = se ve la lista)
-    let estudiantes = [];      // para el selector de "agregar miembro"
-    let creando = false;       // formulario "Crear grupo" desplegado
+    let grupo = null;        // detalle abierto (null = se ve la lista)
+    let estudiantes = [];     // para el selector de "agregar miembro"
+    let creando = false;    // formulario "Crear grupo" desplegado
 
     const esMiembro = (g) => g.miembros.some((m) => m.carnet === yo);
     const nombreDelCreador = (g) =>
       g.miembros.find((m) => m.carnet === g.creador)?.nombre ?? g.creador;
 
-    // ------------------------------------------------------------------
+    
     // Lista de grupos
-    // ------------------------------------------------------------------
+  
     function formularioCrear() {
       return `
         <div class="card" style="margin-bottom:16px">
@@ -101,9 +101,9 @@ export default {
       }
     }
 
-    // ------------------------------------------------------------------
+    
     // Detalle de un grupo
-    // ------------------------------------------------------------------
+
     function filaMiembro(m) {
       const esCreador = m.carnet === grupo.creador;
       const puedeQuitar = yo === grupo.creador && m.carnet !== yo;
@@ -212,9 +212,9 @@ export default {
       return grupo ? abrir(grupo.id) : cargarLista();
     }
 
-    // ------------------------------------------------------------------
+    
     // Acciones
-    // ------------------------------------------------------------------
+  
     async function ejecutar(boton, textoEnCurso, tarea, mensajeOk) {
       boton.disabled = true;
       const original = boton.textContent;
